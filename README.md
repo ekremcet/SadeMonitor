@@ -4,12 +4,20 @@ A small macOS menu bar app that shows CPU, memory and GPU load, lists the apps u
 
 *Sade* is Turkish for "plain".
 
+In the menu bar it is three numbers:
+
+<img src="docs/menubar.png" width="111" alt="The menu bar item: CPU 27%, MEM 52%, GPU 18%">
+
+Clicking them opens the panel. Each tile sorts the app list by its metric, and the ✕ on a row asks before it force quits:
+
 <p>
-  <img src="docs/panel-cpu.png" width="372" alt="The SadeMonitor panel sorted by CPU">
-  <img src="docs/panel-force-quit.png" width="372" alt="A row asking to confirm a force quit">
+  <img src="docs/panel-cpu.png" width="200" alt="The panel sorted by CPU, with load per core and the top eight apps">
+  <img src="docs/panel-memory.png" width="200" alt="The panel sorted by memory, with app, wired, compressed and cached memory">
+  <img src="docs/panel-gpu.png" width="200" alt="The panel sorted by GPU, listing only the apps that use it">
+  <img src="docs/panel-force-quit.png" width="200" alt="A row asking to confirm a force quit of Safari and its 14 processes">
 </p>
 
-The screenshots use built-in sample data (`--demo-shots`), not a real machine's app list.
+The screenshots use built-in sample data (`--demo-shots`), not a real machine's app list. Click one to see it full size.
 
 ## What it does
 

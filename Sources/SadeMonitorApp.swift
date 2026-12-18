@@ -399,6 +399,7 @@ enum Diagnostics {
             }
             var ok = await capture("panel-cpu") { store.metric = .cpu }
             ok = await capture("panel-memory") { store.metric = .memory } && ok
+            ok = await capture("panel-gpu") { store.metric = .gpu } && ok
             // Changing the sort clears any open confirmation, so switch back first and let that settle.
             store.metric = .cpu
             try? await Task.sleep(for: .milliseconds(300))
