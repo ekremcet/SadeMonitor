@@ -22,6 +22,12 @@ The screenshots use built-in sample data (`--demo-shots`), not a real machine's 
 
 With the panel closed it uses about 15 MB and almost no CPU: the per-process sweep only runs while the panel is open.
 
+## Install
+
+Download `SadeMonitor-<version>-arm64.dmg` from the [latest release](https://github.com/ekremcet/SadeMonitor/releases/latest), open it and drag SadeMonitor to Applications. The same file is on [ekrcet.com/projects/sademonitor](https://ekrcet.com/projects/sademonitor).
+
+The released app is built for Apple silicon and signed with a Developer ID certificate (WITE BILISIM TEKNOLOJILERI ANONIM SIRKETI, team 7SZG9WY248). It is **not notarized**, so macOS still blocks the first launch: allow it under System Settings > Privacy & Security ("Open Anyway").
+
 ## Build
 
 There is no Xcode project. You need the Command Line Tools (`xcode-select --install`), then:
@@ -32,11 +38,13 @@ There is no Xcode project. You need the Command Line Tools (`xcode-select --inst
 
 That compiles `Sources/*.swift` with `swiftc`, assembles `build/SadeMonitor.app` and signs it ad hoc. Copy the app to `/Applications` and open it.
 
+`./package.sh` builds the release instead: it signs with the Developer ID certificate in your keychain (or `SIGN_IDENTITY`), packs `dist/SadeMonitor-<version>-<arch>.dmg`, and notarizes it when `NOTARY_PROFILE` names a `notarytool` keychain profile.
+
 With the macOS 27 SDK and no Xcode, SwiftUI's `@State` fails to compile, because its macro plugin ships only with Xcode. `build.sh` notices and falls back to the newest macOS 26 SDK in the Command Line Tools.
 
 ## Read this before relying on it
 
-- **Not notarized.** The app is ad-hoc signed. A copy downloaded from the releases page is blocked by Gatekeeper until you allow it under System Settings > Privacy & Security, or you build it yourself.
+- **Signed, not notarized.** The released app carries a Developer ID signature, but Apple has not notarized it. A downloaded copy is blocked by Gatekeeper until you allow it under System Settings > Privacy & Security, or you build it yourself.
 - **Tested on one machine.** macOS 27.2 on an Apple M5 Max. It targets macOS 14 and later, but nothing else has been tried, Intel Macs included.
 - **Force quit is by row, not by process.** Command-line tools are grouped by name, so a row like "node 38" ends all 38 `node` processes on the Mac. The confirmation states the count.
 - **Some processes can't be quit.** macOS only lets an app signal processes of the same user. Those rows show a lock. `WindowServer`, `loginwindow`, `launchd` and `kernel_task` are blocked as well, since killing them ends the login session.
